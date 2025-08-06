@@ -1,0 +1,59 @@
+{
+  "title": "Config Sidecar Configuration Schema",
+  "description": "Schema for config-sidecar configuration files (YAML/JSON/TOML). Used for validation and VS Code integration.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "config-name": {
+      "type": "string",
+      "description": "Name of the config to fetch. Required."
+    },
+    "version": {
+      "type": "string",
+      "description": "Version of the config (default: latest).",
+      "default": "latest"
+    },
+    "schema-id": {
+      "type": "string",
+      "description": "Schema ID for the config. Required."
+    },
+    "templates": {
+      "type": "array",
+      "description": "Array of template/output pairs for multi-file rendering.",
+      "items": {
+        "type": "object",
+        "required": ["template", "output"],
+        "properties": {
+          "template": {
+            "type": "string",
+            "description": "Path to the Go template file."
+          },
+          "output": {
+            "type": "string",
+            "description": "Path to output the rendered config file."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "api-url": {
+      "type": "string",
+      "description": "Config API base URL. Must start with http or https.",
+      "default": "http://localhost:8080/api",
+      "pattern": "^(http|https)://"
+    },
+    "log-format": {
+      "type": "string",
+      "description": "Log format: pretty or json (default: pretty).",
+      "enum": ["pretty", "json"],
+      "default": "pretty"
+    },
+    "log-level": {
+      "type": "string",
+      "description": "Log level: debug, info, error, fatal (default: info).",
+      "enum": ["debug", "info", "error", "fatal"],
+      "default": "info"
+    }
+  },
+  "required": ["config-name", "schema-id", "templates"]
+}
